@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventos USFA · Catálogo</title>
+</head>
+<body>
+  <header>
+    <p class="marca">Eventos USFA</p>
+  </header>
+
+  <nav aria-label="Navegación principal">
+    <a href="index.html" aria-current="page">Catálogo</a>
+    <a href="evento.html">Evento destacado</a>
+  </nav>
+
+  <main>
+    <h1>Próximos eventos</h1>
+    <p>Actividades académicas y culturales de práctica. Todos los datos son ficticios.</p>
+
+    <form role="search" action="index.html">
+      <label for="buscar">Buscar evento</label>
+      <input id="buscar" name="q" type="search" placeholder="Ej.: taller">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <section aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Agenda de diciembre</h2>
+
+      <article>
+        <h3>Feria de tecnología</h3>
+        <p>
+          <time datetime="2026-12-20T09:00">20 de diciembre, 09:00</time>
+          · Aula 203
+        </p>
+        <p>Muestra de proyectos de Ingeniería de Sistemas con demostraciones en vivo.</p>
+        <a href="evento.html">Ver detalle de la Feria de tecnología</a>
+      </article>
+
+      <article>
+        <h3>Taller de Git y GitHub</h3>
+        <p>
+          <time datetime="2026-12-12T15:00">12 de diciembre, 15:00</time>
+          · Laboratorio 2
+        </p>
+        <p>Práctica guiada de commits, ramas y publicación de repositorios.</p>
+        <a href="evento.html">Ver detalle del Taller de Git y GitHub</a>
+      </article>
+
+      <article>
+        <h3>Charla de diseño web accesible</h3>
+        <p>
+          <time datetime="2026-12-16T18:30">16 de diciembre, 18:30</time>
+          · Auditorio principal
+        </p>
+        <p>Buenas prácticas de HTML semántico, contraste y navegación con teclado.</p>
+        <a href="evento.html">Ver detalle de la Charla de diseño web accesible</a>
+      </article>
+    </section>
+  </main>
+
+</body>
+</html>
