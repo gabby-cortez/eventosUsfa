@@ -1,0 +1,41 @@
+@baseUrl = http://127.0.0.1:8000/api
+
+### 1 · Estado inicial: colección vacía
+GET {{baseUrl}}/events
+Accept: application/json
+
+### 2 · POST inválido: title tiene menos de 4 caracteres
+POST {{baseUrl}}/events
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "X",
+  "description": "Evento ficticio de prueba",
+  "starts_at": "2026-12-20T09:00:00Z",
+  "venue": "Aula 203",
+  "capacity": 40,
+  "status": "published"
+}
+
+### 3 · POST válido: crear evento ficticio
+POST {{baseUrl}}/events
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Feria de tecnología",
+  "description": "Evento ficticio de práctica",
+  "starts_at": "2026-12-20T09:00:00Z",
+  "venue": "Aula 203",
+  "capacity": 40,
+  "status": "published"
+}
+
+### 4 · Confirmar que el evento quedó guardado
+GET {{baseUrl}}/events
+Accept: application/json
+
+### 5 · ID inexistente: respuesta 404
+GET {{baseUrl}}/events/99999
+Accept: application/json
