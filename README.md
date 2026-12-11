@@ -42,3 +42,36 @@ La carpeta `api/` contiene una API REST hecha con Laravel y SQLite con el CRUD c
 - `DELETE /api/events/{id}` elimina un evento.
 
 Los ejemplos de entrada, las respuestas esperadas y los pasos para ejecutarla y correr las pruebas están en `api/README.md`.
+## Día 3: API de eventos con Laravel
+
+Se creó la carpeta `api/` con Laravel y SQLite. La API permite listar eventos, ver un evento y crear un evento nuevo.
+
+- `GET /api/events` lista los eventos.
+- `GET /api/events/{id}` muestra un evento.
+- `POST /api/events` crea un evento.
+
+Al crear un evento, la API valida los datos. Si faltan campos o los valores no son correctos, responde con estado 422 y no guarda nada. Las pruebas automatizadas cubren la lista, el detalle, la creación válida y la validación.
+
+## Día 4: CRUD completo, validación y pruebas
+
+Se completó el CRUD de eventos agregando edición y eliminación.
+
+- `PUT /api/events/{id}` reemplaza todos los datos de un evento.
+- `PATCH /api/events/{id}` cambia solo los campos enviados.
+- `DELETE /api/events/{id}` elimina un evento y responde con estado 204.
+
+Si el evento no existe, las rutas de detalle, edición y eliminación responden con estado 404. Las ediciones inválidas responden con estado 422 y no cambian la base de datos. Las pruebas automatizadas revisan cada ruta y el estado de la base de datos antes y después de cada operación.
+
+Los ejemplos de entrada, las respuestas esperadas y los pasos para ejecutar la API y las pruebas están en `api/README.md`.
+
+## Día 5: SPA de eventos con Vue
+
+La carpeta `spa/` contiene una aplicación Vue creada con Vite. Consume `GET /api/events` y muestra los eventos en tarjetas. Maneja cuatro estados: carga, error, lista vacía y lista con datos.
+
+Para probarla, inicia la API con `php artisan serve` dentro de `api/`, y después inicia la SPA con `npm run dev` dentro de `spa/`. Abre `http://localhost:5173` en el navegador.
+
+Evidencia: la SPA muestra los eventos tomados desde la API, y con la API apagada muestra un mensaje de error.
+
+Limitación: la SPA todavía no usa los estilos rosados del proyecto.
+
+Siguiente paso: aplicar el diseño del Día 2 a los componentes Vue.
