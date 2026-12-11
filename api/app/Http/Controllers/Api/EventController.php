@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreEventRequest;
+use App\Http\Requests\UpdateEventRequest;
 use App\Http\Resources\EventResource;
 use App\Models\Event;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Http\Response;
 
 class EventController extends Controller
 {
@@ -33,5 +35,21 @@ class EventController extends Controller
         return (new EventResource($event))
             ->response()
             ->setStatusCode(201);
+    }
+
+    // PUT o PATCH /api/events/{event}: cambia solo los campos enviados y validados.
+    public function update(UpdateEventRequest $request, Event $event): EventResource
+    {
+        $event->update($request->validated());
+
+        return new EventResource($event);
+    }
+
+    // DELETE /api/events/{event}: borra el evento y responde 204 sin contenido.
+    public function destroy(Event $event): Response
+    {
+        $event->delete();
+
+        return response()->noContent();
     }
 }
