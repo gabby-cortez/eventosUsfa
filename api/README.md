@@ -1,58 +1,107 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# API de EventosUSFA
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+API REST hecha con Laravel y SQLite para el catálogo de eventos de práctica de PPS-320. Todos los datos son ficticios.
 
-## About Laravel
+## Recurso Event
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Cada evento tiene estos campos:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- `id`: número que asigna la base de datos.
+- `title`: texto de 4 a 120 caracteres.
+- `description`: texto de hasta 2000 caracteres.
+- `starts_at`: fecha y hora, por ejemplo `2026-12-20T09:00:00Z`.
+- `venue`: lugar, hasta 160 caracteres.
+- `capacity`: número entero de 1 a 10000.
+- `status`: `draft`, `published` o `cancelled`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Rutas
 
-## Learning Laravel
+Todas las rutas empiezan con `http://127.0.0.1:8000/api` cuando el servidor corre en local.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Listar eventos
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Método y URL: `GET /api/events`
+- Respuesta: 200 con la lista de eventos ordenada por fecha.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Ver un evento
 
-## Agentic Development
+- Método y URL: `GET /api/events/{id}`
+- Respuesta: 200 con el evento, o 404 si ese id no existe.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Crear un evento
 
-```bash
-composer require laravel/boost --dev
+- Método y URL: `POST /api/events`
+- Ejemplo de entrada:
 
-php artisan boost:install
+```json
+{
+  "title": "Hackatón USFA",
+  "description": "Evento ficticio de práctica",
+  "starts_at": "2026-12-22T10:00:00Z",
+  "venue": "Aula 105",
+  "capacity": 60,
+  "status": "draft"
+}
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+- Respuesta: 201 con el evento creado. Si falta un campo o no es válido, 422 con la lista de errores y no se guarda nada.
 
-## Contributing
+### Editar un evento completo
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- Método y URL: `PUT /api/events/{id}`
+- Ejemplo de entrada:
 
-## Code of Conduct
+```json
+{
+  "title": "Taller de Git avanzado",
+  "description": "Ramas, merge y pull requests",
+  "starts_at": "2026-12-13T15:00:00Z",
+  "venue": "Laboratorio 3",
+  "capacity": 30,
+  "status": "published"
+}
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- Respuesta: 200 con el evento actualizado, 422 si algún dato no es válido o 404 si el id no existe.
 
-## Security Vulnerabilities
+### Editar solo algunos campos
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- Método y URL: `PATCH /api/events/{id}`
+- Ejemplo de entrada:
 
-## License
+```json
+{
+  "status": "cancelled"
+}
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Respuesta: 200 con el evento actualizado. Los campos que no se envían quedan igual. Responde 422 si un campo enviado no es válido, por ejemplo `"capacity": 0`, y 404 si el id no existe.
+
+### Eliminar un evento
+
+- Método y URL: `DELETE /api/events/{id}`
+- Respuesta: 204 sin contenido cuando se borra, o 404 si el id no existe.
+
+## Cómo ejecutarla
+
+Desde esta carpeta `api/`:
+
+1. `composer install` para descargar las dependencias en `vendor/`.
+2. Copia `.env.example` como `.env`. El archivo `.env` no se sube al repositorio.
+3. `php artisan key:generate` para crear la clave local.
+4. Crea el archivo vacío `database/database.sqlite`.
+5. `php artisan migrate:fresh --seed` para crear las tablas y cargar tres eventos ficticios.
+6. `php artisan route:list --path=api/events` para ver las cinco rutas.
+7. `php artisan test` para correr las pruebas; deben terminar en verde.
+8. `php artisan serve` y envía las peticiones de `api.http` con la extensión REST Client de VS Code.
+
+## Pruebas
+
+`tests/Feature/EventApiTest.php` comprueba:
+
+- Listado vacío y con datos.
+- Detalle de un evento y 404 para un id inexistente.
+- Creación con 201 y rechazo con 422 sin guardar nada.
+- PUT que cambia todos los campos y PATCH que cambia solo uno, revisando la base de datos después.
+- Edición inválida con 422 sin cambiar la base, y edición de un id inexistente con 404.
+- DELETE que borra el registro con 204, y DELETE de un id inexistente con 404.
