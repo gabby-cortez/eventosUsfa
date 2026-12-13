@@ -75,3 +75,15 @@ Evidencia: la SPA muestra los eventos tomados desde la API, y con la API apagada
 Limitación: la SPA todavía no usa los estilos rosados del proyecto.
 
 Siguiente paso: aplicar el diseño del Día 2 a los componentes Vue.
+## Día 6: Crear y editar eventos con validación
+
+Desde la SPA se pueden registrar eventos nuevos con el botón Guardar y editar eventos existentes con el botón Editar. El formulario envía los datos a la API con POST para crear y con PATCH para editar, y la lista se actualiza al terminar.
+
+Cuando la API responde 201, la SPA muestra "Evento guardado correctamente." y recarga la lista. Cuando responde 422, la SPA muestra el error debajo de cada campo y conserva los datos escritos para que se puedan corregir. Al editar, la API responde 200 y la SPA muestra "Evento actualizado correctamente."
+
+Evidencias: la carpeta evidencia contiene el alta válida, el alta inválida con errores 422 y la edición con respuesta 200 y método PATCH.
+
+Limitación: el formulario todavía no tiene estilos y los mensajes de validación de Laravel aparecen en inglés porque el idioma de la API está en inglés.
+
+Siguiente paso: cambiar el idioma de la API a español y dar estilo al formulario.
+

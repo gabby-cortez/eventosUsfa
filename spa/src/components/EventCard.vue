@@ -2,6 +2,7 @@
 defineProps({
   event: { type: Object, required: true },
 });
+const emit = defineEmits(['edit']);
 </script>
 
 <template>
@@ -14,5 +15,6 @@ defineProps({
       <dt>Capacidad</dt>
       <dd>{{ event.capacity }} personas</dd>
     </dl>
+    <button type="button" @click="emit('edit', event)">Editar</button>
   </article>
 </template>
