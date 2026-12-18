@@ -96,8 +96,3 @@ La API está desplegada en Render con base de datos PostgreSQL en Supabase. La c
 
 La aplicación Vue se publica en Vercel. La dirección de la API se lee desde la variable `VITE_API_URL`, que se configura en el panel de Vercel. Con esa configuración la página carga la lista de eventos desde la API de Render y permite registrar, editar y ver el detalle de cada evento. El formulario revisa los campos obligatorios antes de enviar.
 
-### Estado de verificación
-
-Se verificó que la API en Render responde en `/up` y en `/api/events`. Se verificó que la SPA en Vercel carga la lista de eventos y que el formulario revisa los campos obligatorios.
-
-No se ha verificado todavía lo siguiente: los flujos de integración continua con GitHub Actions no están configurados, el archivo `config/cors.php` todavía permite cualquier origen y debería limitarse a la variable `FRONTEND_URL`, y el archivo `vercel.json` no se ha creado.
