@@ -86,4 +86,16 @@ Evidencias: la carpeta evidencia contiene el alta válida, el alta inválida con
 Limitación: el formulario todavía no tiene estilos y los mensajes de validación de Laravel aparecen en inglés porque el idioma de la API está en inglés.
 
 Siguiente paso: cambiar el idioma de la API a español y dar estilo al formulario.
+## Día 7: Docker, separación del proyecto y despliegue
+
+Separé el proyecto en tres repositorios para preparar el despliegue. `eventosusfa-api` contiene la API Laravel, el Dockerfile y el script de arranque. `eventosusfa-spa` contiene la SPA en Vue. `eventosusfa-web` contiene el prototipo HTML y CSS de los primeros días. Este repositorio `EventosUSFA` queda como respaldo y conserva las carpetas `api` y `spa` del curso.
+
+La API se probó con Docker en mi computadora. La imagen se construye con PHP 8.5 porque el archivo `composer.lock` requiere esa versión. Al ejecutar el contenedor, la ruta `/up` responde 200 OK y `/api/events` devuelve JSON con la lista de eventos. Los 12 tests de la API pasaron con `php artisan test`.
+
+El Dockerfile usa Apache. El script `docker/entrypoint.sh` revisa que exista `APP_KEY`, ejecuta las migraciones y después inicia Apache. La llave `APP_KEY` se genera localmente y no se guarda en el repositorio. El archivo `.dockerignore` evita copiar a la imagen el `.env`, las dependencias y las pruebas.
+
+La arquitectura completa quedaría así. La SPA se publicaría en Vercel y llamaría a la API mediante la variable `VITE_API_URL`. La API se publicaría en Render y `FRONTEND_URL` limitaría el acceso de CORS al origen de la SPA. La API guardaría los datos en PostgreSQL de Supabase mediante la cadena del Session pooler, guardada como variable secreta. GitHub guarda el código de cada repositorio.
+
+No verificado: el despliegue en Render no se completó. La imagen se construyó, pero el arranque falló durante las migraciones al conectarse a la base de datos de Supabase. La causa todavía no está confirmada. La SPA no se publicó en Vercel y el CI de GitHub Actions no se configuró.
+
 
