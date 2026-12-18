@@ -86,16 +86,18 @@ Evidencias: la carpeta evidencia contiene el alta válida, el alta inválida con
 Limitación: el formulario todavía no tiene estilos y los mensajes de validación de Laravel aparecen en inglés porque el idioma de la API está en inglés.
 
 Siguiente paso: cambiar el idioma de la API a español y dar estilo al formulario.
-## Día 7: Docker, separación del proyecto y despliegue
+## Día 7: Docker y separación del proyecto
 
-Separé el proyecto en tres repositorios para preparar el despliegue. `eventosusfa-api` contiene la API Laravel, el Dockerfile y el script de arranque. `eventosusfa-spa` contiene la SPA en Vue. `eventosusfa-web` contiene el prototipo HTML y CSS de los primeros días. Este repositorio `EventosUSFA` queda como respaldo y conserva las carpetas `api` y `spa` del curso.
+En este día el proyecto se separó en tres repositorios para poder desplegar cada parte por separado. El repositorio `eventosusfa-api` contiene la API en Laravel con su Dockerfile. El repositorio `eventosusfa-spa` contiene la aplicación Vue que se publica en Vercel. El repositorio `eventosusfa-web` contiene el sitio estático de los primeros días.
 
-La API se probó con Docker en mi computadora. La imagen se construye con PHP 8.5 porque el archivo `composer.lock` requiere esa versión. Al ejecutar el contenedor, la ruta `/up` responde 200 OK y `/api/events` devuelve JSON con la lista de eventos. Los 12 tests de la API pasaron con `php artisan test`.
+La API se empaqueta con Docker usando la imagen `php:8.5-apache`. Se usó PHP 8.5 porque el archivo `composer.lock` tiene dependencias de Laravel 13 que requieren una versión más reciente de PHP que la 8.3. La imagen se construyó localmente y el contenedor respondió en `localhost:8080`: la ruta `/up` muestra "Application up" y la ruta `/api/events` devuelve una lista vacía en formato JSON. Las pruebas automatizadas pasan: 12 pruebas con 44 aserciones.
 
-El Dockerfile usa Apache. El script `docker/entrypoint.sh` revisa que exista `APP_KEY`, ejecuta las migraciones y después inicia Apache. La llave `APP_KEY` se genera localmente y no se guarda en el repositorio. El archivo `.dockerignore` evita copiar a la imagen el `.env`, las dependencias y las pruebas.
+La API está desplegada en Render con base de datos PostgreSQL en Supabase. La conexión se hace con el Session pooler, porque la conexión directa de Supabase en el plan gratuito usa IPv6 y Render no la alcanza. Las claves y la cadena de conexión se guardan como variables secretas en Render y no están en el repositorio.
 
-La arquitectura completa quedaría así. La SPA se publicaría en Vercel y llamaría a la API mediante la variable `VITE_API_URL`. La API se publicaría en Render y `FRONTEND_URL` limitaría el acceso de CORS al origen de la SPA. La API guardaría los datos en PostgreSQL de Supabase mediante la cadena del Session pooler, guardada como variable secreta. GitHub guarda el código de cada repositorio.
+La aplicación Vue se publica en Vercel. La dirección de la API se lee desde la variable `VITE_API_URL`, que se configura en el panel de Vercel. Con esa configuración la página carga la lista de eventos desde la API de Render y permite registrar, editar y ver el detalle de cada evento. El formulario revisa los campos obligatorios antes de enviar.
 
-No verificado: el despliegue en Render no se completó. La imagen se construyó, pero el arranque falló durante las migraciones al conectarse a la base de datos de Supabase. La causa todavía no está confirmada. La SPA no se publicó en Vercel y el CI de GitHub Actions no se configuró.
+### Estado de verificación
 
+Se verificó que la API en Render responde en `/up` y en `/api/events`. Se verificó que la SPA en Vercel carga la lista de eventos y que el formulario revisa los campos obligatorios.
 
+No se ha verificado todavía lo siguiente: los flujos de integración continua con GitHub Actions no están configurados, el archivo `config/cors.php` todavía permite cualquier origen y debería limitarse a la variable `FRONTEND_URL`, y el archivo `vercel.json` no se ha creado.
